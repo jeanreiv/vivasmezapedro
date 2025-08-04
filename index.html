@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Portafolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat&family=Poppins&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login-container {
+      background-color: #ffffff;
+      padding: 40px 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      width: 320px;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #2c3e50;
+    }
+
+    section h3 {
+      color: #34495e;
+      margin-bottom: 10px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #bdc3c7;
+      border-radius: 6px;
+      background-color: #ecf0f1;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #1f618d;
+      border: none;
+      color: white;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #154360;
+    }
+
+    #message {
+      margin-top: 15px;
+      color: #c0392b;
+      font-weight: bold;
+    }
+
+    hr {
+      border: none;
+      height: 1px;
+      background-color: #ccc;
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h2>Bienvenido a mi portafolio</h2>
+
+    <section>
+      <h3>Registro</h3>
+      <input id="reg-user" type="text" placeholder="Usuario" />
+      <input id="reg-pass" type="password" placeholder="Contraseña" />
+      <button id="btn-register">Registrar</button>
+    </section>
+
+    <hr>
+
+    <section>
+      <h3>Login</h3>
+      <input id="log-user" type="text" placeholder="Usuario" />
+      <input id="log-pass" type="password" placeholder="Contraseña" />
+      <button id="btn-login">Ingresar</button>
+    </section>
+
+    <div id="message"></div>
+  </div>
+
+  <script>
+  const msg = document.getElementById('message');
+
+  document.getElementById('btn-register').addEventListener('click', () => {
+    const user = document.getElementById('reg-user').value.trim();
+    const pass = document.getElementById('reg-pass').value;
+
+    if (!user || !pass) {
+      msg.textContent = '⚠️ Completa ambos campos para registrar.';
+      return;
+    }
+
+    const users = JSON.parse(localStorage.getItem('users') || '{}');
+
+    if (users[user]) {
+      msg.textContent = '⚠️ El usuario ya existe.';
+      return;
+    }
+
+    users[user] = pass;
+    localStorage.setItem('users', JSON.stringify(users));
+    msg.style.color = 'green';
+    msg.textContent = '✅ Usuario registrado correctamente.';
+  });
+
+  document.getElementById('btn-login').addEventListener('click', () => {
+    const user = document.getElementById('log-user').value.trim();
+    const pass = document.getElementById('log-pass').value;
+
+    const users = JSON.parse(localStorage.getItem('users') || '{}');
+
+    if (users[user] && users[user] === pass) {
+      msg.style.color = 'green';
+      msg.textContent = '✅ Bienvenido, ' + user;
+
+      // Redirigir al dashboard después de 1 segundo
+      setTimeout(() => {
+        window.location.href = "dashboard.html";
+      }, 1000);
+    } else {
+      msg.style.color = '#c0392b';
+      msg.textContent = '❌ Usuario o contraseña incorrectos.';
+    }
+  });
+</script>
+
+</body>
+</html>
